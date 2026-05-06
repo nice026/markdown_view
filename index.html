@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown 阅读器</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Markdown 阅读器</h1>
+        <div class="upload-area">
+            <label for="file-input" class="upload-btn">
+                <span class="upload-icon">📁</span>
+                上传 Markdown 文件
+            </label>
+            <input type="file" id="file-input" accept=".md,.markdown" hidden>
+            <span id="file-name" class="file-name"></span>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <h2>📝 Markdown 原文</h2>
+                <div class="panel-actions">
+                    <button id="save-btn" class="action-btn save-btn" title="保存到当前文件">
+                        <span class="btn-icon">💾</span>
+                        保存
+                    </button>
+                    <button id="save-as-btn" class="action-btn save-as-btn" title="另存为新文件">
+                        <span class="btn-icon">📥</span>
+                        另存为
+                    </button>
+                </div>
+            </div>
+            <textarea id="markdown-input" class="markdown-input" placeholder="在此输入 Markdown 内容，或上传 Markdown 文件..."></textarea>
+        </div>
+        
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <h2>👁️ 渲染预览</h2>
+                <div class="panel-actions">
+                    <button id="export-html-btn" class="action-btn export-html-btn" title="导出为HTML文件">
+                        <span class="btn-icon">🌐</span>
+                        导出HTML
+                    </button>
+                    <button id="export-pdf-btn" class="action-btn export-pdf-btn" title="导出为PDF文件">
+                        <span class="btn-icon">📄</span>
+                        导出PDF
+                    </button>
+                </div>
+            </div>
+            <div id="markdown-output" class="markdown-output"></div>
+        </div>
+    </main>
+    
+    <script src="app.js"></script>
+</body>
+</html>
